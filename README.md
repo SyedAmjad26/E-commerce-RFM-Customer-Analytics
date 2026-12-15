@@ -21,7 +21,7 @@ An end-to-end analytics pipeline analyzing **1M+ e-commerce transactions (2010â€
 - Exposed the customer-level output via `rfm_customer_segments_view`.
 
 ### 3. Star Schema Data Modeling (Power BI)
-- Modeled `cleaned_transactions_view` (Fact) connected to `rfm_customer_segments_view` and a dedicated Calendar dimension table via single-direction, one-to-many (`1:*`) relationships.
+- Loaded `cleaned_transactions_view` as `fact_transactions` and Modeled `fact_transactions` (Fact) connected to `dim_customers` and a dedicated Calendar dimension table (`dim_calender`) via single-direction, one-to-many (`1:*`) relationships.
 - Disabled Power BI's Auto Date/Time feature and added numeric sort columns to guarantee chronological month/quarter ordering while minimizing VertiPaq memory footprint.
 
 ## Key DAX Measures
@@ -36,7 +36,7 @@ Calculates the share of customers within any filtered slice (Country, Segment, o
 Total Churned Customers =
 CALCULATE(
     DISTINCTCOUNT('fact_transactions'[customerId]),
-    'rfm_customer_segments_view'[isChurned] = TRUE()
+    'rfm_customer_segments_view'[is_churned] = TRUE()
 )
 
 // Final KPI
@@ -56,7 +56,7 @@ Measures the percentage of total historical revenue held by currently active (no
 Total Not Churned Value =
 CALCULATE(
     [Total Revenue],
-    'rfm_customer_segments_view'[isChurned] = FALSE()
+    'rfm_customer_segments_view'[is_churned] = FALSE()
 )
 
 // Final KPI
