@@ -94,6 +94,25 @@ DIVIDE(
 - **Consolidated Drill-Down Time Series:** Replaced separate Year/Quarter/Month visuals with unified Date Hierarchy charts, allowing stakeholders to drill dynamically across time granularities.
 - **Actionable KPI & Matrix Design:** Replaced raw 1–4 backend RFM scores in summary tables with business metrics (Total Revenue, Total Customers, Churn %, and Average Customer Value) and Top-N geographic retention views.
 
+- ## Key Findings & Recommended Actions
+
+### Key Findings
+- **Extreme Revenue Concentration:** Just **19.8% of customers (`Champions`) generate 69.0% of total revenue (£12.25M)** with an average spend of **£10,505** (`3.48x` the £3,017 company baseline). Losing even 5% of Champions costs more than losing the entire `Lost` segment.
+- **High-Value vs. Low-Value Churn:** Overall 90-day churn sits at **50.86%** (`2,991` customers), but churn is not equally expensive. **`At Risk` accounts represent only 11.6% of the base (`684` customers) yet account for £2.23M (12.6% of revenue)**—carrying **6.7x the average spend** of `Lost` accounts (£3,256 vs. £482).
+- **The Efficiency Gap (`Loyal` vs. `Needs Attention`):** Both segments generate roughly **7.0% of total revenue (£1.25M vs. £1.24M)**, yet `Needs Attention` requires **nearly twice as many customers** (`1,536` vs. `809`) and already suffers **64.3% churn** (`987` churned vs. `549` active).
+- **Early Acquisition Pipeline (`New`):** Recent first-time buyers make up **6.2% of customers (`366`)** and **0.78% of revenue (£139k)**—a small share today, but critical to convert into repeat buyers before they hit the 90-day churn cutoff.
+
+### Recommended Actions by Segment
+
+| Segment | Customers (% Base) | Revenue (% Total) | Avg Spend (vs. Baseline) | 90-Day Churn | Recommended Business Action |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Champions** | 1,166 (19.83%) | £12.25M (69.03%) | £10,505 (3.48x) | 0.00% | **Protect without discounting.** Offer VIP perks (early access, priority fulfillment, dedicated account support for bulk buyers) to preserve margins. |
+| **At Risk** | 684 (11.63%) | £2.23M (12.55%) | £3,256 (1.08x) | 100.00% | **Highest-priority win-back budget.** Deploy personalized outreach, time-bound comeback offers, and churn surveys immediately to recover high-value accounts. |
+| **Loyal** | 809 (13.76%) | £1.25M (7.03%) | £1,543 (0.51x) | 0.00% | **Grow basket size (upsell/cross-sell).** Use tiered free-shipping thresholds, product bundles, and loyalty rewards to move consistent buyers into `Champions`. |
+| **Needs Attention** | 1,536 (26.12%) | £1.24M (7.01%) | £810 (0.27x) | 64.26% | **Split by churn status.** Send low-cost automated restock nudges to the **549 active** buyers before Day 90; cap paid ads on the **987 churned** accounts. |
+| **Lost** | 1,320 (22.45%) | £637k (3.59%) | £482 (0.16x) | 100.00% | **Cut paid ad spend.** Suppress from paid retargeting channels; restrict strictly to near-zero-cost seasonal email blasts and shift saved budget to `At Risk`. |
+| **New** | 366 (6.22%) | £139k (0.78%) | £380 (0.13x) | 0.00% | **Drive the 2nd purchase before Day 90.** Trigger automated onboarding emails and a second-order incentive at Days 14, 30, and 60. |
+
 ## How to View
 1. Review the PostgreSQL cleaning, RFM scoring, and QA scripts in the `sql_scripts/` directory.
 2. Download `ecommerce_rfm_dashboard.pbix` from the `dashboard/` directory.
