@@ -1,4 +1,6 @@
+drop table if exists transactions;
 
+project IKEA rfm analysis
 drop table if exists staged_transactions2010;
 create table staged_transactions2010 (
     invoice VARCHAR,
@@ -11,6 +13,7 @@ create table staged_transactions2010 (
 	country varchar
 )
 
+select * from staged_transactions2010 limit 50
 
 drop table if exists staged_transactions2011
 create table staged_transactions2011 (
@@ -23,6 +26,11 @@ create table staged_transactions2011 (
     customerId VARCHAR,
 	country varchar
 )
+select * from staged_transactions2011 limit 50
+
+select count(*) from staged_transactions2010
+select count(*) from staged_transactions2011
+
 
 --creating view that is used for like a prewriitten code which will help me if i move the data in BI or other way these code willrun and cleaning is done so i don't need to do it again 
 drop view if exists cleaned_transactions_view cascade;
