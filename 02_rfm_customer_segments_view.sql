@@ -46,6 +46,6 @@ select
     round(segment_revenue::numeric, 2) as segment_revenue,
     round(100.0 * segment_revenue / sum(segment_revenue) over(), 2) as pct_revenue,
     round(avg_spend::numeric, 2) as segment_avg_spend,
-    round((avg_spend / (sum(segment_revenue) over() / sum(customers) over()))::numeric, 2) as ltv_multiplier_vs_baseline
+    round((avg_spend / (sum(segment_revenue) over() / sum(customers) over()))::numeric, 2) as spend_multiplier_vs_baseline
 from segment_stats
 order by segment_revenue desc
